@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lanuri</title>
+  <meta name="description" content="Lanita y Urielito adivinan el número de 4 dígitos del otro.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="adivinar">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><clipPath id="logo-clip"><rect x="4" y="7" width="20" height="20" rx="6"/></clipPath></defs>
+    <symbol id="logo" viewBox="0 0 40 40">
+      <rect x="4" y="7" width="20" height="20" rx="6" fill="#F4B6CF"/>
+      <rect x="16" y="13" width="20" height="20" rx="6" fill="#A9CBEF"/>
+      <rect x="16" y="13" width="20" height="20" rx="6" fill="#B9A6E3" clip-path="url(#logo-clip)"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.2v.1"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="18.5" r="1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20v-4h-4"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6z"/><path d="m12 10 4 4m0-4-4 4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 3.9M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 20h8"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- ¿Quién eres? -->
+  <section class="welcome" id="welcome" hidden>
+    <div class="welcome-in">
+      <svg class="mark mark-lg" aria-hidden="true"><use href="#logo"/></svg>
+      <h1 class="wordmark wordmark-lg">lanuri</h1>
+      <p class="lede">Cada quien tiene un número de 4 dígitos. Gana quien adivine primero el del otro.</p>
+      <h2 class="who-q">¿Quién eres?</h2>
+      <div class="who-list">
+        <button class="who" data-me="0">
+          <span class="av p0">L</span>
+          <span class="who-txt"><b>Lanita</b><small>Vas a adivinar el número de Urielito</small></span>
+          <svg class="i"><use href="#i-chevron"/></svg>
+        </button>
+        <button class="who" data-me="1">
+          <span class="av p1">U</span>
+          <span class="who-txt"><b>Urielito</b><small>Vas a adivinar el número de Lanita</small></span>
+          <svg class="i"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <p class="note"><svg class="i"><use href="#i-lock"/></svg>Ábrelo en tu propio celular. Aquí solo se ve tu número.</p>
+    </div>
+  </section>
+
+  <!-- Juego -->
+  <div class="app" id="app" hidden>
+    <header class="bar">
+      <div class="brand">
+        <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>
+        <span class="wordmark">lanuri</span>
+      </div>
+      <span class="me-chip" id="me-chip"></span>
+      <button class="icon-btn" id="btn-help" aria-label="Cómo se juega"><svg class="i"><use href="#i-help"/></svg></button>
+      <button class="icon-btn" id="btn-menu" aria-label="Opciones"><svg class="i"><use href="#i-menu"/></svg></button>
+    </header>
+
+    <main class="layout">
+      <!-- Adivinar -->
+      <section class="view view-play" data-view="adivinar">
+        <div class="panel">
+          <div class="head">
+            <h2>Tu número</h2>
+            <button class="link-btn" id="btn-eye"></button>
+          </div>
+          <div class="tiles" id="secret"></div>
+          <p class="sub" id="mine-sub"></p>
+        </div>
+
+        <div class="panel">
+          <div class="head"><h2 id="guess-label">Adivina</h2></div>
+          <div class="tiles slots" id="slots"></div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+          <div class="keypad" id="keypad"></div>
+        </div>
+
+        <div class="panel">
+          <div class="head">
+            <h2>Tus intentos</h2>
+            <span class="count" id="count"></span>
+          </div>
+          <p class="hint" id="rows-hint"></p>
+          <ol class="rows" id="rows"></ol>
+          <p class="empty" id="rows-empty">Todavía no dices ningún número.</p>
+        </div>
+      </section>
+
+      <!-- Tabla -->
+      <section class="view" data-view="tabla">
+        <div class="panel">
+          <div class="head"><h2>Tabla de números</h2></div>
+          <p class="hint">Se llena con las pistas que vas marcando.</p>
+          <div class="group">
+            <h3><i class="sq fija"></i>Encontrados</h3>
+            <div class="chips" id="found"></div>
+          </div>
+          <div class="group">
+            <h3><i class="sq nada"></i>Descartados</h3>
+            <div class="chips" id="disc"></div>
+          </div>
+          <div class="group">
+            <h3><i class="sq none"></i>Sin probar</h3>
+            <div class="chips" id="untried"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Responder -->
+      <section class="view" data-view="responder">
+        <div class="panel">
+          <div class="head">
+            <h2 id="answer-title">Responder</h2>
+            <span class="count" id="answer-count"></span>
+          </div>
+          <p class="hint" id="answer-hint"></p>
+          <form class="answer-form" id="answer-form" autocomplete="off">
+            <input id="answer-input" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Número que te dijo">
+            <button class="btn primary" type="submit">Ver pistas</button>
+          </form>
+          <p class="answer-err" id="answer-err" aria-live="polite"></p>
+          <ol class="answer-list" id="answer-list"></ol>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button data-tab="adivinar" aria-current="page"><svg class="i"><use href="#i-target"/></svg>Adivinar</button>
+      <button data-tab="tabla"><svg class="i"><use href="#i-grid"/></svg>Tabla</button>
+      <button data-tab="responder"><svg class="i"><use href="#i-chat"/></svg>Responder</button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="dialog-icon" id="modal-icon"></div>
+      <h2 id="modal-title"></h2>
+      <p class="dialog-sub" id="modal-sub"></p>
+      <div class="reveal" id="modal-reveal"></div>
+      <div class="dialog-body" id="modal-body"></div>
+      <div class="dialog-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
